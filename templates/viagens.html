@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<div class="container">
+    <h1 class="main-title">⏳ Viagens temporais disponíveis</h1>
+
+    <div class="table-wrapper">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Origem Temporal</th>
+                    <th>Destino Temporal</th>
+                    <th>Destino Espacial</th>
+                    <th>Duração da Estadia</th>
+                    <th>Máximo de Viajantes</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for viagem in viagens %}
+                <tr>
+                    <td>#{{ viagem.id }}</td>
+                    <td>{{ viagem.origem_temporal.split('-') | reverse | join('/') }}</td>
+                    <td>{{ viagem.destino_temporal.split('-') | reverse | join('/') }}</td>
+                    <td>{{ viagem.destino_espacial }}</td>
+                    <td>{{ viagem.duracao_estadia }} dias</td>
+                    <td>{{ viagem.max_viajantes }}</td>
+                    <td>
+                       <form action="{{ url_for('ver_viagem', id=viagem.id) }}" method="GET" style="display:inline;">
+                            <button type="submit">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </form>
+                        <form action="{{ url_for('editar_viagem', id=viagem.id) }}" method="GET" style="display:inline;">
+                            <button type="submit">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                        </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endblock %}

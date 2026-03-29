@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>{% block titulo %}Chrono Travel{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('listar_viajantes') }}">Viajantes</a>
+        <a href="{{ url_for('listar_viagens') }}">Viagens Disponíveis</a>
+        <a href="{{ url_for('listar_marcacoes') }}">Viagens Marcadas</a>
+        <a href="{{ url_for('gestao') }}">Gestão</a>
+    </nav>
+
+    <section>
+        {% block conteudo %}{% endblock %}
+    </section>
+</body>
+
+</html>

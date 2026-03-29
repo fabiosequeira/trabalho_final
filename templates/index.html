@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<div class="container">
+
+    <!-- HERO / INTRO -->
+    <div class="hero">
+        <h1 class="main-title">⏳ ChronoTravel</h1>
+        <p class="subtitle">
+            A sua agência de viagens temporais de confiança. Explore o passado, presente e futuro com segurança e estilo.
+        </p>
+    </div>
+
+    <!-- DASHBOARD STATS -->
+    <div class="dashboard">
+
+        <div class="card stat-card">
+            <h3>Total de Viajantes</h3>
+            <p class="stat-number">{{ total_viajantes or 0 }}</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Viagens Disponiveis</h3>
+            <p class="stat-number">{{ total_viagens or 0 }}</p>
+        </div>
+
+        <div class="card stat-card">
+            <h3>Anomalias Detetadas</h3>
+            <p class="stat-number danger-text">0</p>
+        </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+
+        <a href="{{ url_for('gestao') }}" class="action-card">
+            <h2>⚙️ Gestão</h2>
+            <p>Criar perfis de viajantes e marcar novas viagens temporais</p>
+        </a>
+
+        <a href="{{ url_for('listar_viajantes') }}" class="action-card">
+            <h2>👥 Viajantes</h2>
+            <p>Consultar todos os perfis de viajantes</p>
+        </a>
+
+        <a href="{{ url_for('listar_viagens') }}" class="action-card">
+            <h2>🚀 Viagens</h2>
+            <p>Visualizar viagens disponíveis pelo tempo</p>
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}
+

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<div class="container">
+    <h1 class="main-title">⏳ Os Registos Intemporais</h1>
+
+    <div class="table-wrapper">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Data de Nascimento</th>
+                    <th>Status Temporal</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for viajante, status in viajantes %}
+                <tr>
+                    <td class="id">#{{ viajante.id }}</td>
+                    <td>{{ viajante.nome }}</td>
+                    <td>{{ viajante.email }}</td>
+                    <td>
+                        {{ viajante.data_nascimento.split('-') | reverse | join('/') }}
+                    </td>
+                    <td>
+                        {% if status == "instavel" %}
+                            <span class="status danger">🔴 Instável</span>
+                        {% elif status == "desalinhado" %}
+                            <span class="status warning">🟡 Desalinhado</span>
+                        {% else %}
+                            <span class="status ok">🟢 Estável</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                       <form action="{{ url_for('ver_viajante', id=viajante.id) }}" method="GET" style="display:inline;">
+                            <button type="submit">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </form>
+
+                        <form action="{{ url_for('editar_viajante', id=viajante.id) }}" method="GET" style="display:inline;">
+                            <button type="submit">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </button>
+                        </form>
+
+                        <form action="{{ url_for('apagar_viajante', id=viajante.id) }}"
+                            method="POST"
+                            style="display:inline;">
+                            <button type="submit"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+

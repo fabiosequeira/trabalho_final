@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<div class="container">
+
+    <h1 class="main-title">🧭 Time Control Center</h1>
+
+    <div class="forms-wrapper">
+
+        <!-- FORM VIAJANTE -->
+        <div class="card">
+            <h2>👤 Novo Viajante</h2>
+
+            <form action="{{ url_for('criar_viajante') }}" method="post">
+                <div class="input-group">
+                    <label>Nome</label>
+                    <input type="text" name="nome" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Data de nascimento</label>
+                    <input type="date" name="data_nascimento" required>
+                </div>
+
+                <button type="submit" class="btn">Adicionar Viajante</button>
+            </form>
+        </div>
+
+        <!-- FORM VIAGEM -->
+        <div class="card">
+            <h2>🚀 Nova Viagem</h2>
+
+            <form action="{{ url_for('criar_viagem') }}" method="post">
+                <div class="input-group">
+                    <label>Origem temporal</label>
+                    <input type="date" name="origem_temporal" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Destino temporal</label>
+                    <input type="date" name="destino_temporal" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Destino espacial</label>
+                    <input type="text" name="destino_espacial" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Duração da estadia (dias)</label>
+                    <input type="number" name="duracao_estadia" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Máximo de viajantes</label>
+                    <input type="number" name="max_viajantes" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Idade mínima</label>
+                    <input type="number" name="idade_min">
+                </div>
+
+                <div class="input-group">
+                    <label>Idade máxima</label>
+                    <input type="number" name="idade_max">
+                </div>
+                <div class="input-group">
+                    <label>
+                        <input type="checkbox" name="eventos_historicos">
+                        Interação com eventos históricos proibida
+                    </label>
+                </div>
+                <div class="input-group">
+                    <label>Requisitos físicos/psicológicos</label>
+                    <textarea name="requisitos_fisicos_psicologicos" rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="btn">Criar Viagem</button>
+            </form>
+        </div>
+
+        <!-- FORM MARCAÇÃO -->
+        <div class="card">
+            <h2>🗓️ Nova Marcação</h2>
+
+            <form action="{{ url_for('criar_marcacao') }}" method="post">
+
+                <div class="input-group">
+                    <label>Viajante</label>
+                    <select name="viajante_id" required>
+                        {% for viajante in viajantes %}
+                        <option value="{{ viajante.id }}">
+                            {{ viajante.nome }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Viagem</label>
+                    <select name="viagem_id" required>
+                        {% for viagem in viagens %}
+                        <option value="{{ viagem.id }}">
+                            {{ viagem.destino_espacial }} ({{ viagem.destino_temporal }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Marcar Viagem</button>
+            </form>
+        </div>
+
+
+    </div>
+</div>
+{% endblock %}

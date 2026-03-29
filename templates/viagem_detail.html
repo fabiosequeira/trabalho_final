@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<div class="container">
+    <h1 class="main-title">⏳ Detalhes da Viagem</h1>
+    <h2 class="sub-title">Viagem #{{ viagem.id }}</h2>
+
+    <div class="table-wrapper">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Origem Temporal</th>
+                    <th>Destino Temporal</th>
+                    <th>Destino Espacial</th>
+                    <th>Duração da Estadia</th>
+                    <th>Máximo de Viajantes</th>
+                    <th>Idade Mínima</th>
+                    <th>Idade Máxima</th>
+                    <th>Interação c/ Eventos Históricos Proibida</th>
+                    <th>Requisitos Físicos/Psicológicos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ viagem.origem_temporal.split('-') | reverse | join('/') }}</td>
+                    <td>{{ viagem.destino_temporal.split('-') | reverse | join('/') }}</td>
+                    <td>{{ viagem.destino_espacial }}</td>
+                    <td>{{ viagem.duracao_estadia }} dias</td>
+                    <td>{{ viagem.max_viajantes }}</td>
+                    <td>{{ viagem.restricao.idade_min }}</td>
+                    <td>{{ viagem.restricao.idade_max }}</td>
+                    <td>{{ "Sim" if viagem.restricao.proibido_eventos_historicos else "Não" }}</td>
+                    <td>{{ viagem.restricao.requisitos }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </br>
+    <div class="actions">
+        <a href="{{ url_for('listar_viagens') }}" class="action-card">
+            <h2>⬅️ Voltar</h2>
+            <p>Regressar à lista de viagens</p>
+        </a>
+    </div>
+</div>
+{% endblock %}

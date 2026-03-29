@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block conteudo %}    
+
+<div class="container">
+
+    <h1 class="main-title">Editar Viajante</h1>
+
+    <div class="forms-wrapper">
+        <div class="card">
+
+            <h2>Dados do Viajante</h2>
+
+            <form method="POST">
+
+                <div class="input-group">
+                    <label>Nome</label>
+                    <input type="text" name="nome" value="{{ viajante.nome }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" name="email" value="{{ viajante.email }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Data de Nascimento</label>
+                    <input type="date" name="data_nascimento"
+                           value="{{ viajante.data_nascimento }}" required>
+                </div>
+
+                <button type="submit" class="btn">Guardar Alterações</button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block conteudo %}    
+
+<div class="container">
+
+    <h1 class="main-title">Editar Viagem</h1>
+
+    <div class="forms-wrapper">
+        <div class="card">
+
+            <h2>Dados da Viagem</h2>
+
+            <form method="POST">
+
+                <div class="input-group">
+                    <label>Origem Temporal</label>
+                    <input type="date" readonly name="origem_temporal" value="{{ viagem.origem_temporal }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Destino Temporal</label>
+                    <input type="date" readonly name="destino_temporal" value="{{ viagem.destino_temporal }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Destino Espacial</label>
+                    <input type="text" readonly name="destino_espacial" value="{{ viagem.destino_espacial }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Idade minima</label>
+                    <input type="number" name="idade_min" value="{{ viagem.restricao.idade_min }}" required>
+                </div>
+
+                 <div class="input-group">
+                    <label>Idade maxima</label>
+                    <input type="number" name="idade_max" value="{{ viagem.restricao.idade_max }}" required>
+                </div>
+
+                <div class="input-group">
+                    <label>
+                        <input type="checkbox" name="eventos_historicos" {{ "checked" if viagem.restricao.proibido_eventos_historicos else "" }}>
+                        Eventos históricos proibidos
+                    </label>
+                </div>
+
+                 <div class="input-group">
+                    <label>Requisitos Físicos/Psicológicos</label>
+                    <textarea type="text" name="requisitos_fisicos_psicologicos" value="{{ viagem.restricao.requisitos_fisicos_psicologicos }}" required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Guardar Alterações</button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+

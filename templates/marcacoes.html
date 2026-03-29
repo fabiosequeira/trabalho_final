@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<div class="container">
+    <h1 class="main-title">⏳ Viagens Marcadas</h1>
+
+    <div class="table-wrapper">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Viajante</th>
+                    <th>Origem Temporal</th>
+                    <th>Destino Temporal</th>
+                    <th>Destino Espacial</th>
+                    <th>Data da Marcação</th>
+                    <th>Duração da Estadia</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for marcacao in marcacoes %}
+                <tr>
+                    <td>{{ marcacao.viajante.nome }}</td>
+                    <td>{{ marcacao.viagem.origem_temporal.split('-') | reverse | join('/') }}</td>
+                    <td>{{ marcacao.viagem.destino_temporal.split('-') | reverse | join('/') }}</td>
+                    <td>{{ marcacao.viagem.destino_espacial }}</td>
+                    <td>{{ marcacao.data_marcacao[:10].split('-') | reverse | join('/') }}</td>
+                    <td>{{ marcacao.viagem.duracao_estadia }} dias</td>
+                    <td>
+                       <form action="{{ url_for('apagar_marcacao', id=marcacao.id) }}"
+                            method="POST"
+                            style="display:inline;">
+                            <button type="submit"><i class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endblock %}
