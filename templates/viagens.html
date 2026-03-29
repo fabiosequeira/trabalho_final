@@ -37,6 +37,11 @@
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </button>
                         </form>
+                        <form action="{{ url_for('apagar_viagem', id=viagem.id) }}"
+                            method="POST"
+                            style="display:inline;">
+                            <button type="submit"><i class="fa-solid fa-trash"></i></button>
+                        </form>
                 </tr>
                 {% endfor %}
             </tbody>

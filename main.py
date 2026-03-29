@@ -93,6 +93,13 @@ def editar_viagem(id):
     return render_template('editar_viagem.html', viagem=viagem)
 
 
+
+@app.route('/viagens/<int:id>/delete', methods=['POST'])
+def apagar_viagem(id):
+    requests.delete(f"{API_URL}/viagens/{id}")
+    return redirect(url_for('listar_viagens'))
+
+
 @app.route('/viajantes')
 def listar_viajantes():
     viajantes = requests.get(f"{API_URL}/viajantes").json()
